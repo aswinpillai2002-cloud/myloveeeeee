@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff5f9e, #ffc371);
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 320px;
+  z-index: 5;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+  color: #ff3e6c;
+}
+
+p {
+  font-size: 18px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #ff3e6c;
+  color: white;
+  left: 20px;
+}
+
+#no {
+  background: #999;
+  color: white;
+  right: 20px;
+}
+
+/* ❤️ Floating Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* 🐱 Cats */
+.cat {
+  position: absolute;
+  font-size: 40px;
+  animation: catMove 4s ease-in-out infinite alternate;
+}
+
+@keyframes catMove {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-40px) rotate(10deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cats -->
+<div class="cat" style="left:10%; top:20%">🐱</div>
+<div class="cat" style="right:10%; top:60%; animation-delay:1s">😺</div>
+<div class="cat" style="left:70%; top:10%; animation-delay:2s">😻</div>
+
+<div class="card">
+  <h1 id="toName">Hey ❤️</h1>
+  <p>Will you be my Valentine? 💕</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <p id="fromName" style="margin-top:25px;"></p>
+</div>
+
+<script>
+/* Names from link */
+const params = new URLSearchParams(window.location.search);
+const from = params.get("from") || "Sachu";
+const to = params.get("to") || "Cutie";
+
+document.getElementById("toName").innerText = "Hey " + to + " 💖";
+document.getElementById("fromName").innerText = "— From " + from;
+
+/* NO button escape */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 100 - 50;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+/* YES button */
+document.getElementById("yes").onclick = () => {
+  document.querySelector(".card").innerHTML = `
+    <h1>YAY 😻💖</h1>
+    <p>The cats approve this love 🐱🐱</p>
+    <p>Happy Valentine’s Day 💕</p>
+  `;
+};
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 250);
+</script>
+
+</body>
+</html>
